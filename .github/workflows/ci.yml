@@ -40,3 +40,5 @@ jobs:
         rustup component add rustfmt
         cargo fmt --check
       browser-package: ferro-calculator-browser
+      # The C++ engine reports errors by throwing; the module links with exceptions.
+      browser-unwind: true
