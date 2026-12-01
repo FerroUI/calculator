@@ -22,6 +22,6 @@ path = "program.rs"
 ferro-calculator = { path = "..", default-features = false, features = ["ui"] }
 ferroui-base = { workspace = true }
 ferroui-controls = { workspace = true }
-ferroui-browser = { workspace = true }
+ferroui-browser = { workspace = true, features = ["skia"] }
 ferroui-fonts-inter = { workspace = true }
 wasm-bindgen = { workspace = true }
