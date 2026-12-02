@@ -23,5 +23,8 @@ ferro-calculator = { path = "..", default-features = false, features = ["ui"] }
 ferroui-base = { workspace = true }
 ferroui-controls = { workspace = true }
 ferroui-browser = { workspace = true, features = ["skia"] }
-ferroui-fonts-inter = { workspace = true }
+# The four standard weights of Inter (the calculator names no Thin or Light), as files of the site
+# that the loader fetches beside the module and registers before the start (FerroUI/docs/apps.md,
+# section 5). A path dependency: the workspace entry keeps the default features.
+ferroui-fonts-inter = { path = "../FerroUI/src/FerroUI.Fonts.Inter", default-features = false, features = ["separate-assets"] }
 wasm-bindgen = { workspace = true }
