@@ -42,3 +42,6 @@ jobs:
       browser-package: ferro-calculator-browser
       # The C++ engine reports errors by throwing; the module links with exceptions.
       browser-unwind: true
+      # GitHub Pages compresses with gzip only: the module is published as brotli and decoded by the
+      # loader of the page (FerroUI/docs/apps.md, "Brotli for GitHub Pages").
+      browser-brotli: true
