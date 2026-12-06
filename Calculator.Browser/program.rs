@@ -25,8 +25,10 @@ pub fn run_main(href: &str) {
     use ferroui_browser::{BrowserAppBuilder, BrowserPlatformOptions, BrowserRenderingMode};
     use ferroui_controls::AppBuilder;
     use ferroui_fonts_inter::AppBuilderExtension;
+    use ferroui_progpu::ProGpuApplicationExtensions;
     use std::rc::Rc;
 
+    ferroui_browser::register_progpu_renderer(|builder| builder.use_progpu());
     let mut options = BrowserPlatformOptions::default();
     if href.contains("RenderingMode=Software2D") {
         options.rendering_mode = vec![BrowserRenderingMode::Software2D];

@@ -51,8 +51,8 @@ impl MainPage {
                         {
                             let weak = Rc::downgrade(&this);
                             let copy = event.key == Key::C;
-                            ferroui::base::threading::Dispatcher::ui_thread()
-                                .invoke_async_task_local(move || async move {
+                            ferroui::base::threading::Dispatcher::ui_thread().spawn_local(
+                                async move {
                                     let Some(this) = weak.upgrade() else { return };
                                     if copy {
                                         let state = this.engine.borrow().snapshot();
@@ -82,7 +82,8 @@ impl MainPage {
                                             });
                                         }
                                     }
-                                });
+                                },
+                            );
                         }
                         event.set_handled(true);
                         return;
